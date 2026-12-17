@@ -1,0 +1,2223 @@
+ <!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NovaAI | An AI That Remembers Your Goal</title>
+    <meta name="description" content="NovaAI is not just another Gemini chat. It remembers your goal, speaks Roman Urdu + English, and combines Study + Trading + 50+ Tools in one workspace. Built by Mehak Azeem.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.0/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; scroll-behavior: smooth; }
+        :root {
+            --primary: #00E5FF;
+            --dark: #050816;
+            --card: #0F172A;
+            --text: #fff;
+            --text-light: #94A3B8;
+            --border: rgba(255, 255, 255, .08);
+        }
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: var(--dark);
+            color: var(--text);
+            overflow-x: hidden;
+            top: 0 !important;
+        }
+        /* Hide Google Translate default top banner & widget chrome */
+        .goog-te-banner-frame.skiptranslate,
+        .goog-te-gadget-icon,
+        #goog-gt-tt,
+        .goog-te-balloon-frame,
+        .VIpgJd-ZVi9od-ORHb-OEVmcd,
+        .VIpgJd-ZVi9od-aZ2wEe-wOHMyf {
+            display: none !important;
+            visibility: hidden !important;
+        }
+        #google_translate_element {
+            position: fixed;
+            left: -9999px;
+            top: -9999px;
+            opacity: 0;
+            pointer-events: none;
+        }
+        ::-webkit-scrollbar { width: 8px; height: 8px; }
+        ::-webkit-scrollbar-track { background: #09101f; }
+        ::-webkit-scrollbar-thumb { background: var(--primary); border-radius: 30px; }
+
+        header {
+            width: 100%;
+            position: fixed;
+            top: 0;
+            left: 0;
+            z-index: 999;
+            backdrop-filter: blur(18px);
+            background: rgba(5, 8, 22, .82);
+            border-bottom: 1px solid rgba(255, 255, 255, .06);
+        }
+        .navbar {
+            width: 90%;
+            margin: auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 16px 0;
+            gap: 14px;
+            flex-wrap: wrap;
+        }
+        .logo { display: flex; align-items: center; gap: 12px; }
+        .logo img { width: 44px; height: 44px; object-fit: contain; filter: drop-shadow(0 0 18px var(--primary)); }
+        .logo h2 { color: #fff; font-size: 25px; font-weight: 700; }
+
+        .nav-links { display: flex; gap: 26px; list-style: none; }
+        .nav-links a { color: #fff; text-decoration: none; font-size: 14.5px; transition: .3s; }
+        .nav-links a:hover { color: var(--primary); }
+
+        .nav-actions { display: flex; align-items: center; gap: 12px; }
+        .start-btn {
+            padding: 10px 22px;
+            border-radius: 30px;
+            text-decoration: none;
+            color: #000;
+            font-weight: 600;
+            font-size: 14px;
+            background: var(--primary);
+            transition: .3s;
+        }
+        .start-btn:hover { box-shadow: 0 0 18px rgba(0, 229, 255, .55); }
+
+        .lang-dropdown-wrap { position: relative; }
+        .lang-btn {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(255, 255, 255, .06);
+            border: 1px solid rgba(255, 255, 255, .18);
+            color: #fff;
+            padding: 9px 14px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-size: 13px;
+            font-weight: 500;
+            font-family: inherit;
+            transition: .25s;
+        }
+        .lang-btn:hover { border-color: var(--primary); color: var(--primary); }
+        .lang-list {
+            display: none;
+            position: absolute;
+            top: 46px;
+            right: 0;
+            width: 260px;
+            max-height: 360px;
+            overflow-y: auto;
+            background: #0F172A;
+            border: 1px solid rgba(0, 229, 255, .35);
+            border-radius: 16px;
+            padding: 8px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, .7);
+            z-index: 9999;
+        }
+        .lang-list.open { display: block; }
+        .lang-search {
+            width: 100%;
+            background: #111827;
+            border: 1px solid rgba(255, 255, 255, .12);
+            color: #fff;
+            padding: 9px 12px;
+            border-radius: 10px;
+            outline: none;
+            font-size: 13px;
+            margin-bottom: 8px;
+            position: sticky;
+            top: 0;
+        }
+        .lang-search:focus { border-color: var(--primary); }
+        .lang-opt-btn {
+            width: 100%;
+            text-align: left;
+            background: transparent;
+            border: none;
+            color: #fff;
+            padding: 9px 10px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 13px;
+            font-family: inherit;
+            transition: .2s;
+        }
+        .lang-opt-btn:hover, .lang-opt-btn.active {
+            background: rgba(0, 229, 255, .16);
+            color: var(--primary);
+        }
+
+        .hero {
+            width: 90%;
+            margin: auto;
+            min-height: 100vh;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 60px;
+            padding-top: 120px;
+        }
+        .hero-left { flex: 1; }
+        .hero-tag {
+            display: inline-block;
+            padding: 8px 20px;
+            border-radius: 40px;
+            background: rgba(0, 229, 255, .12);
+            color: var(--primary);
+            margin-bottom: 20px;
+            font-size: 13.5px;
+        }
+        .hero-left h1 { font-size: 50px; line-height: 1.2; margin-bottom: 20px; }
+        .hero-left h1 span { color: var(--primary); }
+        .hero-left p.hero-desc { color: var(--text-light); line-height: 1.8; margin-bottom: 30px; font-size: 16.5px; }
+        .hero-buttons { display: flex; gap: 18px; flex-wrap: wrap; }
+        .btn {
+            background: var(--primary);
+            color: #000;
+            text-decoration: none;
+            padding: 12px 28px;
+            border-radius: 30px;
+            font-weight: 600;
+            display: inline-block;
+            transition: .3s;
+        }
+        .btn:hover { box-shadow: 0 0 20px rgba(0, 229, 255, .5); }
+        .btn-outline {
+            border: 2px solid var(--primary);
+            color: #fff;
+            text-decoration: none;
+            padding: 12px 28px;
+            border-radius: 30px;
+            display: inline-block;
+            transition: .3s;
+        }
+        .btn-outline:hover { background: var(--primary); color: #000; }
+
+        @keyframes floatGirl {
+            0% { transform: translateY(0); }
+            50% { transform: translateY(-12px) scale(1.02); }
+            100% { transform: translateY(0); }
+        }
+        @keyframes activePulse {
+            0% { filter: drop-shadow(0 0 28px rgba(0, 229, 255, .65)); }
+            50% { filter: drop-shadow(0 0 48px rgba(0, 229, 255, .95)); }
+            100% { filter: drop-shadow(0 0 28px rgba(0, 229, 255, .65)); }
+        }
+        @keyframes msgPop {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes dotBounce {
+            0%, 80%, 100% { transform: scale(.6); opacity: .45; }
+            40% { transform: scale(1.1); opacity: 1; }
+        }
+        @keyframes priceCardClick {
+            0% { transform: scale(1); }
+            40% { transform: scale(1.035) translateY(-8px); }
+            100% { transform: scale(1) translateY(-4px); }
+        }
+
+        .hero-right { flex: 1; display: flex; justify-content: center; }
+        .hero-right img {
+            width: 100%;
+            max-width: 540px;
+            height: auto;
+            animation: floatGirl 4s ease-in-out infinite;
+            filter: drop-shadow(0 0 35px rgba(0, 229, 255, .6));
+        }
+        .hero-right img.speaking {
+            animation: floatGirl 2.2s ease-in-out infinite, activePulse 1.3s ease-in-out infinite;
+        }
+
+        .section-title { text-align: center; margin-bottom: 55px; }
+        .section-title h2 { font-size: 38px; color: var(--primary); margin-bottom: 10px; }
+        .section-title p { color: var(--text-light); font-size: 16px; }
+
+        .why-box {
+            width: 90%;
+            margin: 20px auto 60px auto;
+            background: rgba(0, 229, 255, .07);
+            border: 1px solid rgba(0, 229, 255, .25);
+            border-radius: 20px;
+            padding: 32px 24px;
+            text-align: center;
+        }
+        .why-box h2 { color: var(--primary); font-size: 28px; margin-bottom: 12px; }
+        .why-box p { color: var(--text-light); line-height: 1.8; font-size: 15.5px; max-width: 820px; margin: 0 auto; }
+        .why-pills { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-top: 20px; }
+        .why-pills span {
+            background: #0F172A;
+            border: 1px solid var(--border);
+            padding: 10px 16px;
+            border-radius: 30px;
+            font-size: 13px;
+        }
+
+        .features { width: 90%; margin: 90px auto; }
+        .features-container { display: grid; grid-template-columns: repeat(3, 1fr); gap: 26px; }
+        .feature-card {
+            background: rgba(15, 23, 42, .85);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 32px 24px;
+            text-align: center;
+            cursor: pointer;
+            transition: .35s;
+        }
+        .feature-card:hover {
+            transform: translateY(-8px);
+            border-color: var(--primary);
+            box-shadow: 0 0 30px rgba(0, 229, 255, .2);
+        }
+        .feature-card i { font-size: 40px; color: var(--primary); margin-bottom: 18px; }
+        .feature-card h3 { font-size: 20px; margin-bottom: 12px; }
+        .feature-card p { color: var(--text-light); line-height: 1.7; font-size: 14.5px; }
+
+        .chat-demo { width: 90%; margin: 90px auto; }
+        .chat-container-wrapper { display: flex; max-width: 1220px; margin: auto; gap: 20px; }
+        .chat-sidebar {
+            width: 285px;
+            background: rgba(15, 23, 42, .92);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 18px;
+            display: flex;
+            flex-direction: column;
+            height: 690px;
+        }
+        .new-chat-btn {
+            background: var(--primary);
+            color: #000;
+            border: none;
+            padding: 12px;
+            border-radius: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            font-family: inherit;
+        }
+        .new-chat-btn:hover { box-shadow: 0 0 14px rgba(0, 229, 255, .45); }
+        .export-chat-btn {
+            background: rgba(0, 229, 255, .12);
+            color: var(--primary);
+            border: 1px solid rgba(0, 229, 255, .35);
+            padding: 9px 12px;
+            border-radius: 10px;
+            font-weight: 600;
+            font-size: .82rem;
+            cursor: pointer;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 7px;
+            font-family: inherit;
+        }
+        .export-chat-btn:hover { background: rgba(0, 229, 255, .22); }
+        .chat-search-input {
+            width: 100%;
+            background: rgba(255, 255, 255, .04);
+            border: 1px solid var(--border);
+            color: #fff;
+            padding: 8px 11px;
+            border-radius: 10px;
+            font-size: .8rem;
+            outline: none;
+            margin-bottom: 10px;
+            font-family: inherit;
+        }
+        .chat-search-input:focus { border-color: var(--primary); }
+        .history-list { display: flex; flex-direction: column; gap: 8px; overflow-y: auto; flex: 1; }
+        .history-item {
+            background: rgba(255, 255, 255, .04);
+            border: 1px solid transparent;
+            padding: 10px 12px;
+            border-radius: 10px;
+            font-size: .83rem;
+            color: var(--text-light);
+            cursor: pointer;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            transition: .2s;
+        }
+        .history-item:hover { background: rgba(0, 229, 255, .1); color: var(--primary); }
+        .history-item.active {
+            background: rgba(0, 229, 255, .16);
+            border: 1px solid var(--primary);
+            color: #fff;
+            font-weight: 600;
+        }
+
+        .main-chat-area { flex: 1; }
+        .chat-container {
+            background: rgba(15, 23, 42, .88);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            overflow: hidden;
+            height: 690px;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 0 35px rgba(0, 229, 255, .12);
+        }
+        .chat-header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 15px 22px;
+            background: rgba(255, 255, 255, .03);
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+        }
+        .chat-header img { width: 40px; height: 40px; border-radius: 50%; object-fit: cover; }
+        .chat-header span.title-text { font-size: 17px; font-weight: 600; }
+
+        .hub-open-btn {
+            background: rgba(0, 229, 255, .14);
+            border: 1px solid rgba(0, 229, 255, .45);
+            color: var(--primary);
+            padding: 6px 12px;
+            border-radius: 18px;
+            font-size: .76rem;
+            font-weight: 600;
+            cursor: pointer;
+            font-family: inherit;
+            transition: .25s;
+        }
+        .hub-open-btn:hover { background: var(--primary); color: #000; }
+
+        .live-state-pill {
+            font-size: .75rem;
+            padding: 5px 12px;
+            border-radius: 20px;
+            background: rgba(0, 229, 255, .14);
+            color: var(--primary);
+            border: 1px solid rgba(0, 229, 255, .35);
+            margin-left: auto;
+        }
+        .clear-msg-btn {
+            background: rgba(255, 255, 255, .04);
+            border: 1px solid var(--border);
+            color: var(--text-light);
+            padding: 6px 10px;
+            border-radius: 18px;
+            font-size: .74rem;
+            cursor: pointer;
+            font-family: inherit;
+            transition: .25s;
+        }
+        .clear-msg-btn:hover { border-color: #ff5c77; color: #ff5c77; }
+
+        .voice-toggle-btn {
+            background: rgba(0, 229, 255, .08);
+            border: 1px solid var(--primary);
+            color: var(--primary);
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .voice-toggle-btn.muted { border-color: #ff0055; color: #ff0055; }
+
+        .chat-body { flex: 1; padding: 22px; display: flex; flex-direction: column; gap: 15px; overflow-y: auto; }
+        .workspace-welcome { margin: auto 0; text-align: center; padding: 12px 10px; }
+        .workspace-badge {
+            width: 58px;
+            height: 58px;
+            margin: 0 auto 14px auto;
+            border-radius: 16px;
+            background: rgba(15, 23, 42, .9);
+            border: 1px solid rgba(0, 229, 255, .35);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+        .workspace-badge img { width: 42px; height: 42px; object-fit: contain; }
+        .workspace-welcome h3 { font-size: 26px; font-weight: 700; margin-bottom: 6px; }
+        .workspace-welcome p { color: var(--text-light); font-size: 13.5px; margin-bottom: 20px; }
+
+        .starter-cards-grid {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(130px, 1fr));
+            gap: 12px;
+            max-width: 820px;
+            margin: 0 auto;
+            text-align: left;
+        }
+        .starter-tile {
+            background: rgba(24, 34, 53, .9);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 13px 12px;
+            cursor: pointer;
+            transition: .25s;
+        }
+        .starter-tile:hover { border-color: var(--primary); transform: translateY(-3px); }
+        .starter-tile i { color: var(--primary); font-size: 15px; margin-bottom: 7px; display: block; }
+        .starter-tile .st-title { font-size: .82rem; font-weight: 600; margin-bottom: 3px; }
+        .starter-tile .st-sub { font-size: .72rem; color: var(--text-light); line-height: 1.35; }
+
+        .message { display: flex; gap: 12px; align-items: flex-start; animation: msgPop .25s ease-out; }
+        .message img.avatar-img { width: 38px; height: 38px; border-radius: 50%; object-fit: cover; flex-shrink: 0; }
+        .message.user { justify-content: flex-end; }
+        .message.user .text {
+            background: var(--primary);
+            color: #000;
+            font-weight: 500;
+            border-bottom-right-radius: 4px;
+        }
+        .text {
+            max-width: 82%;
+            background: #182235;
+            color: #fff;
+            padding: 14px 18px;
+            border-radius: 16px;
+            border-bottom-left-radius: 4px;
+            line-height: 1.65;
+            font-size: .93rem;
+            word-wrap: break-word;
+        }
+        .msg-meta { margin-top: 6px; font-size: .68rem; opacity: .72; }
+        .typing-dots { display: inline-flex; gap: 4px; margin-left: 6px; }
+        .typing-dots span { width: 6px; height: 6px; border-radius: 50%; background: var(--primary); animation: dotBounce 1.2s infinite; }
+        .typing-dots span:nth-child(2) { animation-delay: .2s; }
+        .typing-dots span:nth-child(3) { animation-delay: .4s; }
+
+        .attached-preview {
+            display: none;
+            padding: 8px 20px;
+            background: rgba(0, 229, 255, .08);
+            border-top: 1px solid var(--border);
+            font-size: .84rem;
+            color: var(--primary);
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+        }
+        .chat-input {
+            display: flex;
+            padding: 15px 18px;
+            border-top: 1px solid var(--border);
+            background: rgba(0, 0, 0, .25);
+            align-items: center;
+            gap: 10px;
+        }
+        .icon-btn { background: transparent; border: none; color: var(--primary); font-size: 1.15rem; cursor: pointer; padding: 6px; }
+        .chat-input input[type="text"] {
+            flex: 1;
+            background: #111827;
+            border: none;
+            color: #fff;
+            padding: 14px 18px;
+            border-radius: 30px;
+            outline: none;
+            font-size: .94rem;
+            font-family: inherit;
+        }
+        .chat-input button#sendBtn {
+            width: 48px;
+            height: 48px;
+            border: none;
+            border-radius: 50%;
+            background: var(--primary);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #000;
+            flex-shrink: 0;
+        }
+
+        .features-modal-backdrop {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(2, 6, 18, .82);
+            backdrop-filter: blur(8px);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        .features-modal-backdrop.open { display: flex; }
+        .features-modal {
+            width: 100%;
+            max-width: 960px;
+            max-height: 85vh;
+            background: #0d1526;
+            border: 1px solid rgba(0, 229, 255, .35);
+            border-radius: 22px;
+            padding: 24px;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+        .key-modal-box { max-width: 520px; max-height: none; }
+        .key-input {
+            width: 100%;
+            background: #111827;
+            border: 1px solid var(--border);
+            color: #fff;
+            padding: 12px 14px;
+            border-radius: 12px;
+            outline: none;
+            font-size: .9rem;
+        }
+        .key-input:focus { border-color: var(--primary); }
+        .modal-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+        .modal-top h3 { color: var(--primary); font-size: 22px; }
+        .modal-close-btn {
+            background: rgba(255, 255, 255, .06);
+            border: 1px solid var(--border);
+            color: #fff;
+            padding: 7px 14px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: 600;
+        }
+        .modal-controls { display: flex; gap: 10px; flex-wrap: wrap; }
+        .modal-search {
+            flex: 1;
+            min-width: 220px;
+            background: #111827;
+            border: 1px solid var(--border);
+            color: #fff;
+            padding: 10px 14px;
+            border-radius: 12px;
+            outline: none;
+        }
+        .cat-pills { display: flex; gap: 8px; flex-wrap: wrap; }
+        .cat-pill {
+            background: rgba(255, 255, 255, .04);
+            border: 1px solid var(--border);
+            color: var(--text-light);
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: .76rem;
+            cursor: pointer;
+        }
+        .cat-pill.active, .cat-pill:hover {
+            background: rgba(0, 229, 255, .16);
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+        .features-grid-50 {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+            gap: 12px;
+            overflow-y: auto;
+            padding-right: 4px;
+        }
+        .f50-item {
+            background: rgba(15, 23, 42, .95);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 12px 14px;
+            cursor: pointer;
+        }
+        .f50-item:hover { border-color: var(--primary); background: rgba(0, 229, 255, .08); }
+        .f50-title { font-size: .85rem; font-weight: 600; }
+        .f50-cat { font-size: .7rem; color: var(--primary); }
+
+        .pricing { width: 90%; margin: 90px auto; }
+        .pricing-container { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 30px; }
+        .price-card {
+            background: rgba(15, 23, 42, .85);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 35px 25px;
+            text-align: center;
+            cursor: pointer;
+            transition: .3s;
+        }
+        .price-card:hover { transform: translateY(-6px); border-color: rgba(0, 229, 255, .45); }
+        .price-card.clicked-anim { animation: priceCardClick .55s forwards; border-color: var(--primary); }
+        .price-card.selected-plan { border-color: var(--primary); box-shadow: 0 0 24px rgba(0, 229, 255, .22); }
+        .price-card h1 { color: var(--primary); font-size: 42px; margin: 15px 0; }
+        .price-card ul { list-style: none; margin: 25px 0; text-align: left; }
+        .price-card ul li { margin: 12px 0; color: var(--text-light); }
+        .price-card button {
+            width: 100%;
+            padding: 12px;
+            border: none;
+            border-radius: 30px;
+            background: var(--primary);
+            color: #000;
+            font-weight: 600;
+            cursor: pointer;
+            font-family: inherit;
+        }
+        .featured { border: 2px solid var(--primary); }
+        .plan-feedback { margin-top: 12px; font-size: .82rem; color: var(--primary); min-height: 20px; }
+
+        .contact { width: 90%; margin: 90px auto; }
+        .contact-container { display: grid; grid-template-columns: 1fr; max-width: 800px; margin: auto; }
+        .contact-form { display: flex; flex-direction: column; gap: 15px; }
+        .contact-form input, .contact-form textarea {
+            background: #111827;
+            border: none;
+            padding: 15px;
+            color: #fff;
+            border-radius: 12px;
+            outline: none;
+            font-family: inherit;
+        }
+        .contact-form button {
+            background: var(--primary);
+            color: #000;
+            border: none;
+            padding: 14px;
+            border-radius: 30px;
+            font-weight: 600;
+            cursor: pointer;
+            font-family: inherit;
+        }
+
+        footer {
+            background: #08101f;
+            margin-top: 90px;
+            padding: 50px 20px;
+            text-align: center;
+            border-top: 1px solid rgba(255, 255, 255, .08);
+        }
+        .footer-content img {
+            width: 55px;
+            height: 55px;
+            object-fit: contain;
+            margin-bottom: 15px;
+            filter: drop-shadow(0 0 15px var(--primary));
+        }
+        .footer-content h2 { font-size: 24px; margin-bottom: 8px; }
+        .footer-content p { color: var(--text-light); font-size: 14px; line-height: 1.6; }
+
+        @media(max-width: 900px) {
+            .features-container { grid-template-columns: repeat(2, 1fr); }
+            .chat-container-wrapper { flex-direction: column; }
+            .chat-sidebar { width: 100%; height: auto; max-height: 240px; }
+            .starter-cards-grid { grid-template-columns: repeat(2, minmax(120px, 1fr)); }
+            .hero { flex-direction: column-reverse; text-align: center; }
+            .hero-buttons { justify-content: center; }
+            .hero-right img { width: 280px; }
+            .nav-links { display: none; }
+        }
+        @media(max-width: 600px) {
+            .features-container { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+
+<body>
+    <div id="google_translate_element" aria-hidden="true"></div>
+
+    <header>
+        <nav class="navbar">
+            <div class="logo">
+                <img src="./logo.png" alt="NovaAI Logo">
+                <h2 class="notranslate">NovaAI</h2>
+            </div>
+
+            <ul class="nav-links">
+                <li><a href="#home" data-i18n="nav_home">Home</a></li>
+                <li><a href="#features" data-i18n="nav_features">Use Cases</a></li>
+                <li><a href="#chat" data-i18n="nav_chat">Demo Chat</a></li>
+                <li><a href="#pricing" data-i18n="nav_pricing">Pricing</a></li>
+                <li><a href="#contact" data-i18n="nav_contact">Contact</a></li>
+            </ul>
+
+            <div class="nav-actions">
+                <div class="lang-dropdown-wrap notranslate">
+                    <button type="button" class="lang-btn" id="langBtn" onclick="toggleLangList(event)">
+                        🌍 <span id="langBtnLabel">English</span> <span style="font-size:10px;">▼</span>
+                    </button>
+                    <div class="lang-list" id="langList">
+                        <input type="text" class="lang-search" id="langSearch" placeholder="Search language..." oninput="filterLangList()">
+                        <div id="langOptions"></div>
+                    </div>
+                </div>
+                <a href="#chat" class="start-btn" id="tryBtn">Try NovaAI</a>
+            </div>
+        </nav>
+    </header>
+
+    <section class="hero" id="home">
+        <div class="hero-left">
+            <span class="hero-tag" id="heroTag">NovaAI • Your Goal-Remembering AI • 50+ Features • For Students, Traders &amp; Creators</span>
+            <h1 id="heroTitle">An AI That <span>Remembers Your Goal</span></h1>
+            <p class="hero-desc" id="heroDesc">NovaAI does not just answer. Tell it your Goal once — Korea, 880+ in 12th, Trading — and it will guide you every day towards that same Goal. In your language, in one Workspace: Study + Market + 50+ Tools.</p>
+            <div class="hero-buttons">
+                <a href="#chat" class="btn"><span data-i18n="hero_start">Start Chat — Set My Goal</span></a>
+                <a href="#features" class="btn-outline"><span data-i18n="hero_explore">Explore Features</span></a>
+            </div>
+            <p style="font-size:13px;margin-top:14px;color:#94A3B8;">Example: Type “My goal is Korea” → NovaAI will give you today's Physics + Scholarship step.</p>
+        </div>
+        <div class="hero-right">
+            <img src="./ai-avatar.png" alt="NovaAI Assistant" id="heroAvatar">
+        </div>
+    </section>
+
+    <div class="why-box">
+        <h2 id="whyTitle">Why NovaAI? What is different from Gemini &amp; Grok?</h2>
+        <p id="whyDesc">Gemini is for everyone. Grok is for everyone. NovaAI is <b style="color:#fff;">for YOUR Goal.</b></p>
+        <div class="why-pills">
+            <span>🎯 Goal Yaad Rakhta Hai</span>
+            <span>💬 Roman Urdu Me Baat Karta Hai</span>
+            <span>📚 Study + 📈 Trading Ek Jagah</span>
+            <span>🧰 50+ Tools Ek Workspace Me</span>
+        </div>
+    </div>
+
+    <section class="features" id="features">
+        <div class="section-title">
+            <h2 data-i18n="features_title">AI Assistant Use Cases</h2>
+            <p>Built for learning, market analysis, media/file workflows, coding, and daily tasks.</p>
+        </div>
+        <div class="features-container">
+            <div class="feature-card" onclick="selectUseCase('World Knowledge, Updates, Locations & Books')">
+                <i class="fa-solid fa-earth-americas"></i>
+                <h3>Knowledge &amp; Updates</h3>
+                <p>Ask about current topics, celebrities, places, books, coding, and general knowledge.</p>
+            </div>
+            <div class="feature-card" onclick="selectUseCase('Crypto, Forex & Stock Market Analysis')">
+                <i class="fa-solid fa-chart-line"></i>
+                <h3>Markets &amp; Setups</h3>
+                <p>Live prices, timeframes, trend structure, support/resistance, and educational trade plans.</p>
+            </div>
+            <div class="feature-card" onclick="selectUseCase('Task & Browser Automation')">
+                <i class="fa-solid fa-bolt"></i>
+                <h3>Commands &amp; Tools</h3>
+                <p>Open any website or domain, run calculations, check time, and manage saved chats.</p>
+            </div>
+            <div class="feature-card" onclick="selectUseCase('Picture, Video & Document Upload')">
+                <i class="fa-solid fa-file-lines"></i>
+                <h3>Media &amp; Vision Docs</h3>
+                <p>Upload pictures, videos, and documents for preview, analysis, and Q&amp;A.</p>
+            </div>
+            <div class="feature-card" onclick="selectUseCase('AI Image & Visual Generation')">
+                <i class="fa-solid fa-wand-magic-sparkles"></i>
+                <h3>AI Image &amp; Visuals</h3>
+                <p>Generate custom images directly with Gemini from chat prompts.</p>
+            </div>
+            <div class="feature-card" onclick="selectUseCase('Study Notes, Writing & Code Assistant')">
+                <i class="fa-solid fa-code"></i>
+                <h3>Study &amp; Code Help</h3>
+                <p>Break down tough concepts, draft content, and debug code step by step.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="chat-demo" id="chat">
+        <div class="section-title">
+            <h2 data-i18n="try_title">Try NovaAI</h2>
+            <p>Clean AI workspace with saved sessions, 50+ features, saved API key, and direct Gemini responses. Pehle apna Goal likho, phir chat karo.</p>
+        </div>
+
+        <div class="chat-container-wrapper">
+            <div class="chat-sidebar">
+                <button type="button" class="new-chat-btn" id="newChatBtn" onclick="createNewSession('New Chat')">
+                    <i class="fa-solid fa-plus"></i> New Chat
+                </button>
+                <button type="button" class="export-chat-btn" id="exportChatBtn" onclick="exportActiveChat()">
+                    <i class="fa-solid fa-download"></i> Export Chat (.txt)
+                </button>
+                <input type="text" class="chat-search-input" id="chatSearchInput" placeholder="Search saved chats..." oninput="renderSidebarSessions()">
+                <div style="font-size:.78rem;color:var(--text-light);margin-bottom:8px;">Saved Chats</div>
+                <div class="history-list" id="sidebarHistory"></div>
+            </div>
+
+            <div class="chat-container main-chat-area">
+                <div class="chat-header">
+                    <img src="./logo.png" alt="NovaAI">
+                    <span class="title-text" id="activeChatTitle">NovaAI Workspace</span>
+                    <button type="button" class="hub-open-btn" id="openApiKeyBtn" onclick="openApiKeyModal()">
+                        <i class="fa-solid fa-key"></i> <span id="apiKeyBtnLabel">API Key</span>
+                    </button>
+                    <button type="button" class="hub-open-btn" id="open50HubBtn" onclick="open50Hub()">
+                        <i class="fa-solid fa-grid"></i> 50+ Features
+                    </button>
+                    <div class="live-state-pill" id="liveStatePill">Ready</div>
+                    <button type="button" class="clear-msg-btn" id="clearCurrentChatBtn" title="Reset current chat" onclick="resetCurrentChat()">
+                        <i class="fa-solid fa-broom"></i> Reset
+                    </button>
+                    <button type="button" class="voice-toggle-btn" id="voiceToggleBtn" title="Toggle Voice ON/OFF" onclick="toggleVoiceMode()">
+                        <i class="fa-solid fa-volume-high" id="voiceIcon"></i>
+                    </button>
+                </div>
+
+                <div class="chat-body" id="chatBody"></div>
+
+                <div class="attached-preview" id="attachedPreview">
+                    <span id="attachedFileLabel">No file attached</span>
+                    <button type="button" id="clearAttachmentBtn" onclick="clearPendingAttachment()" style="background:transparent;border:none;color:#ff4d6d;cursor:pointer;font-weight:600;">Remove</button>
+                </div>
+
+                <div class="chat-input">
+                    <input type="file" id="fileUploadInput" accept="image/*,video/*,.txt,.md,.csv,.json,.pdf,.doc,.docx" style="display:none;" onchange="handleFileSelected(event)">
+                    <button type="button" id="attachBtn" class="icon-btn" title="Upload Picture, Video, or Document" onclick="triggerFileUpload()">
+                        <i class="fa-solid fa-paperclip"></i>
+                    </button>
+                    <button type="button" id="micBtn" class="icon-btn" title="Voice Input" onclick="startVoiceInput()">
+                        <i class="fa-solid fa-microphone"></i>
+                    </button>
+                    <input type="text" id="userInput" placeholder="Apna Goal likho... e.g. Mera goal Korea hai" autocomplete="off" onkeydown="if(event.key==='Enter'){event.preventDefault();submitChatInput();}">
+                    <button type="button" id="sendBtn" onclick="submitChatInput()">
+                        <i class="fa-solid fa-paper-plane"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="features-modal-backdrop" id="apiKeyModalBackdrop" onclick="if(event.target===this) closeApiKeyModal()">
+        <div class="features-modal key-modal-box">
+            <div class="modal-top">
+                <h3>Saved Gemini API Key</h3>
+                <button type="button" class="modal-close-btn" onclick="closeApiKeyModal()">Close</button>
+            </div>
+            <p style="color:var(--text-light);font-size:.85rem;line-height:1.6;">
+                Apni Gemini API key ek baar yahan save karein. Yeh aapke browser mein mehfooz rahegi — baar-baar likhne ki zaroorat nahi paregi.
+            </p>
+            <a href="https://aistudio.google.com/app/apikey" target="_blank" rel="noopener noreferrer" style="display:block;text-align:center;padding:12px;border:1px solid #00E5FF;border-radius:12px;color:#00E5FF;text-decoration:none;font-weight:600;">
+                Get Free Gemini API Key →
+            </a>
+            <p style="font-size:.75rem;color:#94A3B8;text-align:center;">
+                Key sirf tumhare browser me rehti hai, hum usko dekhte ya save nahi karte.
+            </p>
+            <input type="password" class="key-input" id="geminiKeyInput" placeholder="Paste your Gemini API key here (AIza...)" autocomplete="off">
+            <div id="apiKeyStatusText" style="font-size:.8rem;color:var(--primary);"></div>
+            <div style="display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap;">
+                <button type="button" class="clear-msg-btn" id="clearSavedApiKeyBtn" onclick="clearSavedApiKey()">Remove Key</button>
+                <button type="button" class="new-chat-btn" id="saveApiKeyBtn" onclick="saveApiKeyFromModal()" style="margin-bottom:0;padding:10px 18px;">Save Key</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="features-modal-backdrop" id="featuresModalBackdrop" onclick="if(event.target===this) close50Hub()">
+        <div class="features-modal">
+            <div class="modal-top">
+                <h3>NovaAI 50+ Features Directory (55 Features)</h3>
+                <button type="button" class="modal-close-btn" onclick="close50Hub()">Close</button>
+            </div>
+            <div class="modal-controls">
+                <input type="text" class="modal-search" id="featureHubSearch" placeholder="Search across 50+ features (e.g. rsi, code, roman urdu, uuid, email)..." oninput="render50FeaturesGrid()">
+            </div>
+            <div class="cat-pills" id="featureCatPills"></div>
+            <div class="features-grid-50" id="featuresGrid50"></div>
+        </div>
+    </div>
+
+    <section class="pricing" id="pricing">
+        <div class="section-title">
+            <h2 data-i18n="pricing_title">Choose Your Plan</h2>
+            <p>Flexible options for students, traders, and creators. Abhi sab ke liye Free hai.</p>
+        </div>
+        <div class="pricing-container">
+            <div class="price-card" id="cardFree" onclick="triggerPriceCardAnim('cardFree','Free')">
+                <h3>Free</h3>
+                <h1>$0</h1>
+                <p>Forever Free</p>
+                <ul>
+                    <li><i class="fa-solid fa-check"></i> Multi-Session Saved Chats</li>
+                    <li><i class="fa-solid fa-check"></i> File &amp; Media Previews</li>
+                    <li><i class="fa-solid fa-check"></i> Live Market &amp; AI Chat</li>
+                </ul>
+                <button type="button" onclick="event.stopPropagation(); selectPlan('Free','cardFree')">
+                    <span data-i18n="get_started">Get Started</span>
+                </button>
+                <div class="plan-feedback" id="feedbackFree"></div>
+            </div>
+
+            <div class="price-card featured" id="cardPro" onclick="triggerPriceCardAnim('cardPro','Pro')">
+                <h3>Pro</h3>
+                <h1>Soon</h1>
+                <p>Stay Tuned</p>
+                <ul>
+                    <li><i class="fa-solid fa-check"></i> Gemini + Live Market Breakdowns</li>
+                    <li><i class="fa-solid fa-check"></i> Multi-Timeframe Chart Setups</li>
+                    <li><i class="fa-solid fa-check"></i> Image Generation, Vision &amp; Voice</li>
+                </ul>
+                <button type="button" onclick="event.stopPropagation(); selectPlan('Pro','cardPro')">
+                    <span data-i18n="coming_soon">Coming Soon</span>
+                </button>
+                <div class="plan-feedback" id="feedbackPro"></div>
+            </div>
+        </div>
+    </section>
+
+    <section class="contact" id="contact">
+        <div class="section-title">
+            <h2 data-i18n="contact_title">Contact NovaAI</h2>
+            <p>Send a message or feedback anytime.</p>
+        </div>
+        <div class="contact-container">
+            <form class="contact-form" onsubmit="event.preventDefault(); alert('Message sent successfully!'); this.reset();">
+                <input type="text" placeholder="Your Name" required>
+                <input type="email" placeholder="Your Email" required>
+                <textarea rows="5" placeholder="Write your message..." required></textarea>
+                <button type="submit">Send Message</button>
+            </form>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-content">
+            <img src="./logo.png" alt="NovaAI Logo">
+            <h2 class="notranslate">NovaAI</h2>
+            <p>An AI that remembers your Goal — for Learning, Trading &amp; Productivity.</p>
+            <p style="margin-top:15px;color:var(--text-light);font-size:14px;">
+                &copy; 2026 NovaAI. All Rights Reserved.<br>
+                Designed &amp; Developed by <strong class="notranslate">Mehak Azeem</strong>
+            </p>
+        </div>
+    </footer>
+
+    <script>
+        const NOVA_FEATURES_52 = [
+            { title: "Live Crypto Price Check", cat: "Markets", prompt: "Give me live price and 24h performance for BTC and ETH." },
+            { title: "4H Swing Trade Setup", cat: "Markets", prompt: "Give me a clear 4h technical setup for NEAR/USDT with support, resistance, and scenarios." },
+            { title: "1H Scalping / Intraday View", cat: "Markets", prompt: "Analyze STRK/USDT on the 1h timeframe with key levels and momentum." },
+            { title: "RSI & EMA Indicator Breakdown", cat: "Markets", prompt: "Explain RSI and 50/200 EMA trend reading for SOL/USDT in simple words." },
+            { title: "Forex Pair Trend Analysis", cat: "Markets", prompt: "Give me a 4h market trend and key levels overview for EUR/USD." },
+            { title: "Support & Resistance Zones", cat: "Markets", prompt: "Identify key support and resistance levels and how traders react to them on BTC/USDT." },
+            { title: "Breakout vs Pullback Plan", cat: "Markets", prompt: "Compare breakout confirmation vs pullback entry rules on a chart setup." },
+            { title: "Risk & Position Sizing Guide", cat: "Markets", prompt: "Show how to calculate risk per trade and stop-loss placement responsibly." },
+            { title: "Concept Explainer (ELI5)", cat: "Study", prompt: "Explain how blockchain and smart contracts work in simple Roman Urdu/English." },
+            { title: "Quick Study Notes", cat: "Study", prompt: "Create structured study bullet notes on Photosynthesis or Newton's Laws." },
+            { title: "Practice Quiz Generator", cat: "Study", prompt: "Give me 5 multiple-choice practice questions with answers on World Geography." },
+            { title: "Book & Topic Summary", cat: "Study", prompt: "Summarize the main takeaways of Atomic Habits in 6 clear points." },
+            { title: "Roman Urdu <-> English Help", cat: "Study", prompt: "Translate and polish this line in natural Roman Urdu and formal English: Aaj ka din bohat acha raha." },
+            { title: "Exam Revision Plan", cat: "Study", prompt: "Make a focused 3-day revision timetable for an upcoming exam." },
+            { title: "Compare Two Topics", cat: "Study", prompt: "Compare Machine Learning vs Deep Learning with clear bullet points." },
+            { title: "Professional Email Writer", cat: "Writing", prompt: "Write a polite, clear email requesting a project demo meeting." },
+            { title: "Social Media Caption", cat: "Writing", prompt: "Write 3 catchy captions for an AI project showcase post." },
+            { title: "Bullet Point Summarizer", cat: "Writing", prompt: "Summarize the benefits of AI assistants in daily productivity in 5 bullets." },
+            { title: "Pros & Cons Table", cat: "Writing", prompt: "List pros and cons of remote work vs office work." },
+            { title: "Daily To-Do Schedule", cat: "Writing", prompt: "Create a balanced productive daily schedule for a student and developer." },
+            { title: "Speech / Presentation Script", cat: "Writing", prompt: "Write a short 60-second presentation intro for NovaAI at a tech expo." },
+            { title: "Idea Brainstormer", cat: "Writing", prompt: "Give 7 creative project ideas combining AI and web apps." },
+            { title: "Write Code Snippet", cat: "Coding", prompt: "Write a clean JavaScript function to debounce search input." },
+            { title: "Debug / Fix Error", cat: "Coding", prompt: "Explain common causes and fixes for CORS and 429 errors in Node.js APIs." },
+            { title: "Code Line-by-Line Explain", cat: "Coding", prompt: "Explain how async/await and fetch work in JavaScript." },
+            { title: "HTML / CSS UI Tip", cat: "Coding", prompt: "Give clean CSS tips for responsive cards and dark UI." },
+            { title: "SQL / JSON Formatter", cat: "Coding", prompt: "Show an example SQL query with WHERE, ORDER BY, and LIMIT." },
+            { title: "Regex Pattern Helper", cat: "Coding", prompt: "Give a regular expression to validate an email address with explanation." },
+            { title: "Git Commands Cheat Sheet", cat: "Coding", prompt: "List essential Git commands for daily project commits and branches." },
+            { title: "Generate AI Image", cat: "Media", prompt: "generate image of futuristic neon AI command center desk" },
+            { title: "Image Vision Q&A", cat: "Media", prompt: "How can I upload an image or chart screenshot for NovaAI to analyze?" },
+            { title: "Video Preview & Notes", cat: "Media", prompt: "How does NovaAI handle uploaded video files in chat?" },
+            { title: "Document / CSV Reader", cat: "Media", prompt: "How can I attach a text, CSV, or document file for summary?" },
+            { title: "Copy Any AI Reply", cat: "Media", prompt: "Tell me how to copy and reuse any AI message cleanly." },
+            { title: "Regenerate Alternative Reply", cat: "Media", prompt: "Give me an alternative, more concise version of your previous answer." },
+            { title: "Voice Output (TTS)", cat: "Voice", prompt: "Say hello in a friendly way so I can test voice output." },
+            { title: "Mute / Unmute Voice", cat: "Voice", prompt: "Explain how the voice toggle button works in the chat header." },
+            { title: "Microphone Voice Input", cat: "Voice", prompt: "How do I use the microphone button to speak my prompt?" },
+            { title: "Avatar Speaking Pulse", cat: "Voice", prompt: "What happens on the hero avatar when NovaAI speaks?" },
+            { title: "Multi-Language Speech", cat: "Voice", prompt: "Kya main Roman Urdu aur English dono mein baat kar sakti hoon?" },
+            { title: "My Goal Tracker", cat: "Tools", prompt: "Mera goal Korea hai aur 12th me 880+ lene hain. Mere liye aaj ka 3-step plan banao aur har jawab isi goal ke hisaab se do." },
+            { title: "Multi-Session Saved Chats", cat: "Tools", prompt: "Explain how saved chat threads persist in the sidebar." },
+            { title: "Create New Chat Thread", cat: "Tools", prompt: "How do I start a fresh chat session anytime?" },
+            { title: "Search Saved Chats", cat: "Tools", prompt: "How do I filter my saved chats quickly from the sidebar?" },
+            { title: "Export Chat to .TXT", cat: "Tools", prompt: "How can I download my current chat transcript as a text file?" },
+            { title: "Current Date & Time", cat: "Tools", prompt: "time" },
+            { title: "Instant Math Calculator", cat: "Tools", prompt: "calculate (1450 * 0.15) + 250" },
+            { title: "Open Website Command", cat: "Tools", prompt: "open youtube" },
+            { title: "Generate Random UUID", cat: "Tools", prompt: "/uuid" },
+            { title: "Text Word & Char Count", cat: "Tools", prompt: "/wordcount NovaAI workspace is ready for Mehak." },
+            { title: "Base64 Encode Text", cat: "Tools", prompt: "/encode NovaAI" },
+            { title: "Base64 Decode Text", cat: "Tools", prompt: "/decode Tm92YUFJ" },
+            { title: "Random Coin Flip", cat: "Tools", prompt: "/flip" },
+            { title: "Random Dice Roll", cat: "Tools", prompt: "/dice" },
+            { title: "Show Slash Commands (/help)", cat: "Tools", prompt: "/help" }
+        ];
+
+        const NOVA_LANGUAGES = [
+            { code: 'en', label: 'English', native: 'English' },
+            { code: 'roman', label: 'Roman Urdu', native: 'Roman Urdu' },
+            { code: 'ur', label: 'Urdu', native: 'اردو' },
+            { code: 'hi', label: 'Hindi', native: 'हिन्दी' },
+            { code: 'pa', label: 'Punjabi', native: 'ਪੰਜਾਬੀ / پنجابی' },
+            { code: 'skr', label: 'Saraiki', native: 'سرائیکی', gt: 'pa' },
+            { code: 'ps', label: 'Pashto', native: 'پښتو' },
+            { code: 'sd', label: 'Sindhi', native: 'سنڌي' },
+            { code: 'bal', label: 'Balochi', native: 'بلوچی', gt: 'ur' },
+            { code: 'ks', label: 'Kashmiri', native: 'كٲشُر', gt: 'ur' },
+            { code: 'bn', label: 'Bengali', native: 'বাংলা' },
+            { code: 'ar', label: 'Arabic', native: 'العربية' },
+            { code: 'ko', label: 'Korean', native: '한국어' },
+            { code: 'ja', label: 'Japanese', native: '日本語' },
+            { code: 'zh-CN', label: 'Chinese (Simplified)', native: '简体中文' },
+            { code: 'zh-TW', label: 'Chinese (Traditional)', native: '繁體中文' },
+            { code: 'fr', label: 'French', native: 'Français' },
+            { code: 'es', label: 'Spanish', native: 'Español' },
+            { code: 'de', label: 'German', native: 'Deutsch' },
+            { code: 'tr', label: 'Turkish', native: 'Türkçe' },
+            { code: 'it', label: 'Italian', native: 'Italiano' },
+            { code: 'pt', label: 'Portuguese', native: 'Português' },
+            { code: 'ru', label: 'Russian', native: 'Русский' },
+            { code: 'nl', label: 'Dutch', native: 'Nederlands' },
+            { code: 'id', label: 'Indonesian', native: 'Bahasa Indonesia' },
+            { code: 'ms', label: 'Malay', native: 'Bahasa Melayu' },
+            { code: 'th', label: 'Thai', native: 'ไทย' },
+            { code: 'vi', label: 'Vietnamese', native: 'Tiếng Việt' },
+            { code: 'fa', label: 'Persian', native: 'فارسی' },
+            { code: 'ta', label: 'Tamil', native: 'தமிழ்' },
+            { code: 'te', label: 'Telugu', native: 'తెలుగు' },
+            { code: 'mr', label: 'Marathi', native: 'मराठी' },
+            { code: 'gu', label: 'Gujarati', native: 'ગુજરાતી' },
+            { code: 'kn', label: 'Kannada', native: 'ಕನ್ನಡ' },
+            { code: 'ml', label: 'Malayalam', native: 'മലയാളം' },
+            { code: 'or', label: 'Odia', native: 'ଓଡ଼ିଆ' },
+            { code: 'as', label: 'Assamese', native: 'অসমীয়া' },
+            { code: 'ne', label: 'Nepali', native: 'नेपाली' },
+            { code: 'si', label: 'Sinhala', native: 'සිංහල' },
+            { code: 'my', label: 'Burmese', native: 'မြန်မာ' },
+            { code: 'km', label: 'Khmer', native: 'ខ្មែរ' },
+            { code: 'lo', label: 'Lao', native: 'ລາວ' },
+            { code: 'tl', label: 'Filipino (Tagalog)', native: 'Tagalog' },
+            { code: 'sw', label: 'Swahili', native: 'Kiswahili' },
+            { code: 'af', label: 'Afrikaans', native: 'Afrikaans' },
+            { code: 'sq', label: 'Albanian', native: 'Shqip' },
+            { code: 'am', label: 'Amharic', native: 'አማርኛ' },
+            { code: 'hy', label: 'Armenian', native: 'Հայերեն' },
+            { code: 'az', label: 'Azerbaijani', native: 'Azərbaycan' },
+            { code: 'eu', label: 'Basque', native: 'Euskara' },
+            { code: 'be', label: 'Belarusian', native: 'Беларуская' },
+            { code: 'bs', label: 'Bosnian', native: 'Bosanski' },
+            { code: 'bg', label: 'Bulgarian', native: 'Български' },
+            { code: 'ca', label: 'Catalan', native: 'Català' },
+            { code: 'hr', label: 'Croatian', native: 'Hrvatski' },
+            { code: 'cs', label: 'Czech', native: 'Čeština' },
+            { code: 'da', label: 'Danish', native: 'Dansk' },
+            { code: 'et', label: 'Estonian', native: 'Eesti' },
+            { code: 'fi', label: 'Finnish', native: 'Suomi' },
+            { code: 'gl', label: 'Galician', native: 'Galego' },
+            { code: 'ka', label: 'Georgian', native: 'ქართული' },
+            { code: 'el', label: 'Greek', native: 'Ελληνικά' },
+            { code: 'ha', label: 'Hausa', native: 'Hausa' },
+            { code: 'iw', label: 'Hebrew', native: 'עברית' },
+            { code: 'hu', label: 'Hungarian', native: 'Magyar' },
+            { code: 'is', label: 'Icelandic', native: 'Íslenska' },
+            { code: 'ig', label: 'Igbo', native: 'Igbo' },
+            { code: 'ga', label: 'Irish', native: 'Gaeilge' },
+            { code: 'kk', label: 'Kazakh', native: 'Қазақ' },
+            { code: 'ku', label: 'Kurdish', native: 'Kurdî' },
+            { code: 'ky', label: 'Kyrgyz', native: 'Кыргызча' },
+            { code: 'la', label: 'Latin', native: 'Latina' },
+            { code: 'lv', label: 'Latvian', native: 'Latviešu' },
+            { code: 'lt', label: 'Lithuanian', native: 'Lietuvių' },
+            { code: 'lb', label: 'Luxembourgish', native: 'Lëtzebuergesch' },
+            { code: 'mk', label: 'Macedonian', native: 'Македонски' },
+            { code: 'mg', label: 'Malagasy', native: 'Malagasy' },
+            { code: 'mt', label: 'Maltese', native: 'Malti' },
+            { code: 'mi', label: 'Maori', native: 'Māori' },
+            { code: 'mn', label: 'Mongolian', native: 'Монгол' },
+            { code: 'no', label: 'Norwegian', native: 'Norsk' },
+            { code: 'pl', label: 'Polish', native: 'Polski' },
+            { code: 'ro', label: 'Romanian', native: 'Română' },
+            { code: 'sr', label: 'Serbian', native: 'Српски' },
+            { code: 'sk', label: 'Slovak', native: 'Slovenčina' },
+            { code: 'sl', label: 'Slovenian', native: 'Slovenščina' },
+            { code: 'so', label: 'Somali', native: 'Soomaali' },
+            { code: 'sv', label: 'Swedish', native: 'Svenska' },
+            { code: 'tg', label: 'Tajik', native: 'Тоҷикӣ' },
+            { code: 'tk', label: 'Turkmen', native: 'Türkmençe' },
+            { code: 'uk', label: 'Ukrainian', native: 'Українська' },
+            { code: 'uz', label: 'Uzbek', native: 'Oʻzbek' },
+            { code: 'cy', label: 'Welsh', native: 'Cymraeg' },
+            { code: 'xh', label: 'Xhosa', native: 'isiXhosa' },
+            { code: 'yi', label: 'Yiddish', native: 'ייִדיש' },
+            { code: 'yo', label: 'Yoruba', native: 'Yorùbá' },
+            { code: 'zu', label: 'Zulu', native: 'isiZulu' }
+        ];
+
+        const NOVA_UI = {
+            en: {
+                nav_home: 'Home', nav_features: 'Use Cases', nav_chat: 'Demo Chat', nav_pricing: 'Pricing', nav_contact: 'Contact',
+                try_btn: 'Try NovaAI',
+                hero_tag: 'NovaAI • Your Goal-Remembering AI • 50+ Features • For Students, Traders & Creators',
+                hero_title: 'An AI That <span>Remembers Your Goal</span>',
+                hero_desc: 'NovaAI does not just answer. Tell it your Goal once — Korea, 880+ in 12th, Trading — and it will guide you every day towards that same Goal. In your language, in one Workspace: Study + Market + 50+ Tools.',
+                hero_start: 'Start Chat — Set My Goal', hero_explore: 'Explore Features',
+                why_title: 'Why NovaAI? What is different from Gemini & Grok?',
+                why_desc: 'Gemini is for everyone. Grok is for everyone. NovaAI is <b style="color:#fff;">for YOUR Goal.</b>',
+                features_title: 'AI Assistant Use Cases', try_title: 'Try NovaAI', pricing_title: 'Choose Your Plan', contact_title: 'Contact NovaAI',
+                get_started: 'Get Started', coming_soon: 'Coming Soon',
+                chat_ph: 'Type your Goal... e.g. My goal is Korea',
+                sys: 'You are NovaAI created by Mehak Azeem. ALWAYS reply in ENGLISH. Remember the user goal and connect every answer to that goal.',
+                tts: 'en-US'
+            },
+            roman: {
+                nav_home: 'Home', nav_features: 'Use Cases', nav_chat: 'Demo Chat', nav_pricing: 'Pricing', nav_contact: 'Contact',
+                try_btn: 'NovaAI Try Karo',
+                hero_tag: 'NovaAI • Tumhara Goal Yaad Rakhne Wala AI • 50+ Features',
+                hero_title: 'Aisa AI Jo <span>Tumhara Goal Yaad Rakhe</span>',
+                hero_desc: 'NovaAI sirf jawab nahi deta. Tum apna Goal ek dafa likho — Korea, 12th me 880+, Trading — NovaAI roz usi Goal ke hisaab se batayega ke aaj kya karna hai. Tumhari zuban me, ek hi Workspace me: Study + Market + 50+ Tools.',
+                hero_start: 'Chat Shuru Karo — Goal Set Karo', hero_explore: 'Features Dekho',
+                why_title: 'NovaAI Kyun? Gemini aur Grok se alag kya hai?',
+                why_desc: 'Gemini sab ke liye hai. Grok sab ke liye hai. NovaAI <b style="color:#fff;">tumhare Goal ke liye</b> hai.',
+                features_title: 'AI Assistant Ke Kaam', try_title: 'NovaAI Try Karo', pricing_title: 'Apna Plan Chunno', contact_title: 'NovaAI Se Rabta Karo',
+                get_started: 'Shuru Karo', coming_soon: 'Jald Aa Raha Hai',
+                chat_ph: 'Apna Goal likho... jaise Mera goal Korea hai',
+                sys: 'You are NovaAI created by Mehak Azeem. ALWAYS reply in ROMAN URDU (Urdu in English letters). Friendly, simple Roman Urdu. Remember the user goal and connect every answer to that goal.',
+                tts: 'ur-PK'
+            },
+            ur: {
+                nav_home: 'ہوم', nav_features: 'استعمالات', nav_chat: 'ڈیمو چیٹ', nav_pricing: 'قیمت', nav_contact: 'رابطہ',
+                try_btn: 'NovaAI آزمائیں',
+                hero_tag: 'NovaAI • آپ کا گول یاد رکھنے والا AI • 50+ فیچرز',
+                hero_title: 'ایسا AI جو <span>آپ کا گول یاد رکھے</span>',
+                hero_desc: 'NovaAI صرف جواب نہیں دیتا۔ اپنا گول ایک بار لکھو — کوریا، 12ویں میں 880+، ٹریڈنگ — NovaAI روز اسی گول کے حساب سے بتائے گا کہ آج کیا کرنا ہے۔ آپ کی زبان میں، ایک ہی Workspace میں۔',
+                hero_start: 'چیٹ شروع کریں — گول سیٹ کریں', hero_explore: 'فیچرز دیکھیں',
+                why_title: 'NovaAI کیوں؟ Gemini اور Grok سے الگ کیا ہے؟',
+                why_desc: 'Gemini سب کے لیے ہے۔ Grok سب کے لیے ہے۔ NovaAI <b style="color:#fff;">آپ کے گول کے لیے</b> ہے۔',
+                features_title: 'AI کے استعمالات', try_title: 'NovaAI آزمائیں', pricing_title: 'اپنا پلان چنیں', contact_title: 'NovaAI سے رابطہ کریں',
+                get_started: 'شروع کریں', coming_soon: 'جلد آ رہا ہے',
+                chat_ph: 'اپنا گول لکھیں... جیسے میرا گول کوریا ہے',
+                sys: 'You are NovaAI created by Mehak Azeem. ALWAYS reply in URDU script (اردو). Remember user goal.',
+                tts: 'ur-PK'
+            },
+            ko: {
+                nav_home: '홈', nav_features: '사용 사례', nav_chat: '데모 채팅', nav_pricing: '요금제', nav_contact: '문의',
+                try_btn: 'NovaAI 체험하기',
+                hero_tag: 'NovaAI • 당신의 목표를 기억하는 AI • 50+ 기능',
+                hero_title: '당신의 목표를 <span>기억하는 AI</span>',
+                hero_desc: 'NovaAI는 단순히 답변하지 않습니다. 목표를 한 번만 말하세요 — 한국, 12학년 880+, 트레이딩 — NovaAI가 매일 그 목표에 맞춰 오늘 해야 할 일을 알려줍니다. 당신의 언어로, 하나의 Workspace에서.',
+                hero_start: '채팅 시작 — 목표 설정', hero_explore: '기능 살펴보기',
+                why_title: '왜 NovaAI인가? Gemini와 Grok과 다른 점은?',
+                why_desc: 'Gemini는 모두를 위한 것입니다. Grok도 모두를 위한 것입니다. NovaAI는 <b style="color:#fff;">당신의 목표를 위한</b> 것입니다.',
+                features_title: 'AI 사용 사례', try_title: 'NovaAI 체험하기', pricing_title: '요금제 선택', contact_title: 'NovaAI 문의하기',
+                get_started: '시작하기', coming_soon: '곧 출시',
+                chat_ph: '목표를 입력하세요... 예: 내 목표는 한국이다',
+                sys: 'You are NovaAI created by Mehak Azeem. ALWAYS reply in KOREAN (한국어). Remember user goal.',
+                tts: 'ko-KR'
+            },
+            hi: {
+                nav_home: 'होम', nav_features: 'उपयोग', nav_chat: 'डेमो चैट', nav_pricing: 'कीमत', nav_contact: 'संपर्क',
+                try_btn: 'NovaAI आज़माएं',
+                hero_tag: 'NovaAI • आपका Goal याद रखने वाला AI • 50+ Features',
+                hero_title: 'ऐसा AI जो <span>आपका Goal याद रखे</span>',
+                hero_desc: 'NovaAI सिर्फ जवाब नहीं देता। अपना Goal एक बार लिखो — Korea, 12वीं में 880+, Trading — NovaAI रोज उसी Goal के हिसाब से बताएगा कि आज क्या करना है। आपकी भाषा में, एक ही Workspace में।',
+                hero_start: 'चैट शुरू करो — Goal सेट करो', hero_explore: 'Features देखो',
+                why_title: 'NovaAI क्यों? Gemini और Grok से अलग क्या है?',
+                why_desc: 'Gemini सबके लिए है। Grok सबके लिए है। NovaAI <b style="color:#fff;">आपके Goal के लिए</b> है।',
+                features_title: 'AI के उपयोग', try_title: 'NovaAI आज़माएं', pricing_title: 'अपना प्लान चुनें', contact_title: 'NovaAI से संपर्क करें',
+                get_started: 'शुरू करें', coming_soon: 'जल्द आ रहा है',
+                chat_ph: 'अपना Goal लिखो... जैसे Mera goal Korea hai',
+                sys: 'You are NovaAI created by Mehak Azeem. ALWAYS reply in HINDI. Remember user goal.',
+                tts: 'hi-IN'
+            },
+            ar: {
+                nav_home: 'الرئيسية', nav_features: 'الاستخدامات', nav_chat: 'دردشة تجريبية', nav_pricing: 'الأسعار', nav_contact: 'تواصل',
+                try_btn: 'جرّب NovaAI',
+                hero_tag: 'NovaAI • ذكاء يتذكر هدفك • 50+ ميزة',
+                hero_title: 'ذكاء اصطناعي <span>يتذكر هدفك</span>',
+                hero_desc: 'NovaAI لا يجيب فقط. أخبره بهدفك مرة واحدة — كوريا، 880+ في الصف 12، التداول — وسيرشدك كل يوم نحو نفس الهدف. بلغتك، في مساحة عمل واحدة.',
+                hero_start: 'ابدأ الدردشة — حدد هدفك', hero_explore: 'استكشف الميزات',
+                why_title: 'لماذا NovaAI؟ ما الفرق عن Gemini و Grok؟',
+                why_desc: 'Gemini للجميع. Grok للجميع. NovaAI <b style="color:#fff;">لهدفك أنت.</b>',
+                features_title: 'استخدامات المساعد', try_title: 'جرّب NovaAI', pricing_title: 'اختر خطتك', contact_title: 'تواصل مع NovaAI',
+                get_started: 'ابدأ', coming_soon: 'قريباً',
+                chat_ph: 'اكتب هدفك... مثال: هدفي كوريا',
+                sys: 'You are NovaAI created by Mehak Azeem. ALWAYS reply in ARABIC. Remember user goal.',
+                tts: 'ar-SA'
+            }
+        };
+
+        const USER_API_KEY_STORAGE = "novaai_saved_gemini_api_key_v1";
+        const SESSIONS_KEY = "novaai_multi_sessions_v5_8";
+        const ACTIVE_SESSION_KEY = "novaai_active_session_v5_8";
+
+        let isVoiceEnabled = true;
+        let pendingAttachment = null;
+        let sessions = [];
+        let activeSessionId = null;
+        let selectedFeatureCat = "All";
+        let speechRunToken = 0;
+        let novaLang = localStorage.getItem("novaai_lang") || "en";
+
+        /* Google Translate Hidden Engine */
+        window.googleTranslateElementInit = function () {
+            if (window.google && window.google.translate) {
+                new window.google.translate.TranslateElement({
+                    pageLanguage: 'en',
+                    autoDisplay: false
+                }, 'google_translate_element');
+            }
+        };
+
+        function triggerFullPageTranslate(gtCode) {
+            const combo = document.querySelector('.goog-te-combo');
+            if (combo) {
+                combo.value = gtCode;
+                combo.dispatchEvent(new Event('change'));
+                return true;
+            }
+            return false;
+        }
+
+        function setGoogTransCookie(gtCode) {
+            if (!gtCode || gtCode === 'en') {
+                document.cookie = 'googtrans=; path=/; expires=Thu, 01 Jan 1970 00:00:00 GMT';
+                document.cookie = 'googtrans=; path=/; domain=' + location.hostname + '; expires=Thu, 01 Jan 1970 00:00:00 GMT';
+            } else {
+                const val = '/en/' + gtCode;
+                document.cookie = 'googtrans=' + val + '; path=/';
+                document.cookie = 'googtrans=' + val + '; path=/; domain=' + location.hostname;
+            }
+        }
+
+        function getSavedApiKey() {
+            return (localStorage.getItem(USER_API_KEY_STORAGE) || "").trim();
+        }
+
+        function updateApiKeyUi() {
+            const hasKey = Boolean(getSavedApiKey());
+            const lbl = document.getElementById("apiKeyBtnLabel");
+            const st = document.getElementById("apiKeyStatusText");
+            if (lbl) lbl.textContent = hasKey ? "API Key Saved" : "API Key";
+            if (st) {
+                st.textContent = hasKey
+                    ? "Gemini API key browser mein saved hai."
+                    : "Apni Gemini API key paste karke Save Key dabayein.";
+            }
+        }
+
+        window.openApiKeyModal = function () {
+            const inp = document.getElementById("geminiKeyInput");
+            const modal = document.getElementById("apiKeyModalBackdrop");
+            if (inp) inp.value = getSavedApiKey();
+            updateApiKeyUi();
+            if (modal) modal.classList.add("open");
+        };
+
+        window.closeApiKeyModal = function () {
+            const modal = document.getElementById("apiKeyModalBackdrop");
+            if (modal) modal.classList.remove("open");
+        };
+
+        window.saveApiKeyFromModal = function () {
+            const inp = document.getElementById("geminiKeyInput");
+            const val = (inp ? inp.value : "").trim();
+            if (val) localStorage.setItem(USER_API_KEY_STORAGE, val);
+            else localStorage.removeItem(USER_API_KEY_STORAGE);
+            updateApiKeyUi();
+            closeApiKeyModal();
+        };
+
+        window.clearSavedApiKey = function () {
+            localStorage.removeItem(USER_API_KEY_STORAGE);
+            const inp = document.getElementById("geminiKeyInput");
+            if (inp) inp.value = "";
+            updateApiKeyUi();
+        };
+
+        function getNovaLangData(code) {
+            if (NOVA_UI[code]) return NOVA_UI[code];
+            const langObj = NOVA_LANGUAGES.find(l => l.code === code);
+            const name = langObj ? langObj.label : code;
+            const base = { ...NOVA_UI.en };
+            base.sys = `You are NovaAI created by Mehak Azeem. ALWAYS reply in ${name} language. Remember the user goal and connect every answer to that goal.`;
+            base.chat_ph = `Type your Goal in ${name}...`;
+            base.tts = code;
+            return base;
+        }
+
+        function renderLangOptions() {
+            const wrap = document.getElementById("langOptions");
+            if (!wrap) return;
+            wrap.innerHTML = "";
+            NOVA_LANGUAGES.forEach(l => {
+                const btn = document.createElement("button");
+                btn.type = "button";
+                btn.className = "lang-opt-btn" + (l.code === novaLang ? " active" : "");
+                btn.textContent = `${l.label} — ${l.native}`;
+                btn.onclick = () => {
+                    setNovaLang(l.code, true);
+                    toggleLangList(null, true);
+                };
+                wrap.appendChild(btn);
+            });
+        }
+
+        window.toggleLangList = function (e, forceClose) {
+            if (e) {
+                e.preventDefault();
+                e.stopPropagation();
+            }
+            const list = document.getElementById("langList");
+            if (!list) return;
+            if (forceClose) {
+                list.classList.remove("open");
+                return;
+            }
+            const willOpen = !list.classList.contains("open");
+            if (willOpen) {
+                renderLangOptions();
+                list.classList.add("open");
+                const s = document.getElementById("langSearch");
+                if (s) {
+                    s.value = "";
+                    s.focus();
+                }
+            } else {
+                list.classList.remove("open");
+            }
+        };
+
+        window.filterLangList = function () {
+            const q = (document.getElementById("langSearch")?.value || "").toLowerCase();
+            document.querySelectorAll("#langOptions button").forEach(b => {
+                b.style.display = b.textContent.toLowerCase().includes(q) ? "block" : "none";
+            });
+        };
+
+        document.addEventListener("click", (e) => {
+            const list = document.getElementById("langList");
+            const btn = document.getElementById("langBtn");
+            if (list && btn && !btn.contains(e.target) && !list.contains(e.target)) {
+                list.classList.remove("open");
+            }
+        });
+
+        window.setNovaLang = function (code, applyFullTranslate = false) {
+            novaLang = code;
+            localStorage.setItem("novaai_lang", code);
+            const langObj = NOVA_LANGUAGES.find(l => l.code === code);
+            const L = getNovaLangData(code);
+            const lbl = document.getElementById("langBtnLabel");
+            if (lbl) lbl.textContent = langObj ? langObj.native : code;
+
+            const isHandTuned = Boolean(NOVA_UI[code]);
+            if (isHandTuned) {
+                document.querySelectorAll("[data-i18n]").forEach(el => {
+                    const key = el.getAttribute("data-i18n");
+                    if (L[key]) el.innerHTML = L[key];
+                });
+                const ht = document.getElementById("heroTag");
+                if (ht) ht.textContent = L.hero_tag;
+                const htitle = document.getElementById("heroTitle");
+                if (htitle) htitle.innerHTML = L.hero_title;
+                const heroP = document.getElementById("heroDesc");
+                if (heroP) heroP.textContent = L.hero_desc;
+                const whyT = document.getElementById("whyTitle");
+                if (whyT) whyT.textContent = L.why_title;
+                const whyD = document.getElementById("whyDesc");
+                if (whyD) whyD.innerHTML = L.why_desc;
+                const tryB = document.getElementById("tryBtn");
+                if (tryB) tryB.textContent = L.try_btn;
+                setGoogTransCookie('en');
+                if (applyFullTranslate) triggerFullPageTranslate('en');
+            } else {
+                // First reset base English text so Google Translate translates cleanly
+                const enL = NOVA_UI.en;
+                document.querySelectorAll("[data-i18n]").forEach(el => {
+                    const key = el.getAttribute("data-i18n");
+                    if (enL[key]) el.innerHTML = enL[key];
+                });
+                const gtCode = (langObj && langObj.gt) ? langObj.gt : code;
+                setGoogTransCookie(gtCode);
+                if (applyFullTranslate) {
+                    if (!triggerFullPageTranslate(gtCode)) {
+                        setTimeout(() => triggerFullPageTranslate(gtCode), 600);
+                    }
+                }
+            }
+
+            const isRtl = ["ur", "ar", "fa", "ps", "sd", "skr", "bal", "ks", "ku", "iw", "yi"].includes(code);
+            document.documentElement.dir = isRtl ? "rtl" : "ltr";
+            const inp = document.getElementById("userInput");
+            if (inp) {
+                inp.placeholder = L.chat_ph;
+                inp.style.direction = isRtl ? "rtl" : "ltr";
+            }
+            const chatBody = document.getElementById("chatBody");
+            if (chatBody) {
+                chatBody.style.direction = isRtl ? "rtl" : "ltr";
+            }
+
+            window.__novaLangSys = L.sys;
+            window.__novaLangCode = L.tts;
+        };
+
+        function currentTimeLabel() {
+            return new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+        }
+
+        function setLiveStatus(l) {
+            const p = document.getElementById("liveStatePill");
+            if (p) p.textContent = l;
+        }
+
+        function setAvatarSpeaking(a) {
+            const av = document.getElementById("heroAvatar");
+            if (!av) return;
+            if (a) {
+                av.classList.add("speaking");
+                setLiveStatus("Speaking...");
+            } else {
+                av.classList.remove("speaking");
+                setLiveStatus("Ready");
+            }
+        }
+
+        function renderWorkspaceWelcome() {
+            const chatBody = document.getElementById("chatBody");
+            if (!chatBody) return;
+            const d = document.createElement("div");
+            d.className = "workspace-welcome";
+            d.dataset.welcomeBanner = "true";
+            d.innerHTML = `
+                <div class="workspace-badge"><img src="./logo.png" alt="NovaAI Logo"></div>
+                <h3>How can NovaAI help you today</h3>
+                <p>Apna Goal likho — jaise “Mera goal Korea hai” — phir NovaAI har jawab usi Goal ke hisaab se dega.</p>
+                <div class="starter-cards-grid">
+                    <div class="starter-tile" onclick="handleUserQuery('Mera goal Korea hai aur 12th me 880+ lene hain. Mere liye aaj ka plan banao.')">
+                        <i class="fa-solid fa-bullseye"></i>
+                        <div class="st-title">🎯 Set My Goal</div>
+                        <div class="st-sub">Korea / 880+ / Trading — apna goal set karo</div>
+                    </div>
+                    <div class="starter-tile" onclick="handleUserQuery('Give me a clear 4h technical setup for NEAR/USDT with support and resistance.')">
+                        <i class="fa-solid fa-chart-line"></i>
+                        <div class="st-title">Market Analysis</div>
+                        <div class="st-sub">Live prices, trends &amp; chart levels</div>
+                    </div>
+                    <div class="starter-tile" onclick="handleUserQuery('generate image of a futuristic neon AI workspace')">
+                        <i class="fa-solid fa-wand-magic-sparkles"></i>
+                        <div class="st-title">Gemini Image</div>
+                        <div class="st-sub">Generate AI images from prompt</div>
+                    </div>
+                    <div class="starter-tile" onclick="open50Hub()">
+                        <i class="fa-solid fa-grid"></i>
+                        <div class="st-title">50+ Features</div>
+                        <div class="st-sub">Browse all tools &amp; prompts</div>
+                    </div>
+                </div>
+            `;
+            chatBody.appendChild(d);
+        }
+
+        function removeWorkspaceWelcome() {
+            const c = document.getElementById("chatBody");
+            if (!c) return;
+            const e = c.querySelector('[data-welcome-banner="true"]');
+            if (e) e.remove();
+        }
+
+        window.open50Hub = function () {
+            const m = document.getElementById("featuresModalBackdrop");
+            if (m) m.classList.add("open");
+            render50FeaturesHub();
+        };
+
+        window.close50Hub = function () {
+            const m = document.getElementById("featuresModalBackdrop");
+            if (m) m.classList.remove("open");
+        };
+
+        function render50FeaturesHub() {
+            const w = document.getElementById("featureCatPills");
+            const cats = ["All", ...new Set(NOVA_FEATURES_52.map(f => f.cat))];
+            if (w) {
+                w.innerHTML = "";
+                cats.forEach(cat => {
+                    const b = document.createElement("button");
+                    b.type = "button";
+                    b.className = "cat-pill" + (selectedFeatureCat === cat ? " active" : "");
+                    b.textContent = cat;
+                    b.onclick = () => {
+                        selectedFeatureCat = cat;
+                        render50FeaturesHub();
+                    };
+                    w.appendChild(b);
+                });
+            }
+            render50FeaturesGrid();
+        }
+
+        window.render50FeaturesGrid = function () {
+            const grid = document.getElementById("featuresGrid50");
+            const si = document.getElementById("featureHubSearch");
+            if (!grid) return;
+            const q = (si ? si.value : "").trim().toLowerCase();
+            const list = NOVA_FEATURES_52.filter(it => {
+                const ok = selectedFeatureCat === "All" || it.cat === selectedFeatureCat;
+                const qo = !q || it.title.toLowerCase().includes(q) || it.cat.toLowerCase().includes(q) || it.prompt.toLowerCase().includes(q);
+                return ok && qo;
+            });
+            grid.innerHTML = "";
+            list.forEach((item, idx) => {
+                const card = document.createElement("div");
+                card.className = "f50-item";
+                card.innerHTML = `
+                    <div class="f50-cat">${idx + 1}. ${escapeHtml(item.cat)}</div>
+                    <div class="f50-title">${escapeHtml(item.title)}</div>
+                `;
+                card.onclick = () => {
+                    close50Hub();
+                    const cs = document.getElementById("chat");
+                    if (cs) cs.scrollIntoView({ behavior: "smooth" });
+                    handleUserQuery(item.prompt);
+                };
+                grid.appendChild(card);
+            });
+        };
+
+        window.triggerPriceCardAnim = function (cardId, planName) {
+            const card = document.getElementById(cardId);
+            if (!card) return;
+            document.querySelectorAll(".price-card").forEach(c => c.classList.remove("clicked-anim", "selected-plan"));
+            document.querySelectorAll(".plan-feedback").forEach(f => f.textContent = "");
+            void card.offsetWidth;
+            card.classList.add("clicked-anim", "selected-plan");
+            const fb = document.getElementById(planName === "Free" ? "feedbackFree" : "feedbackPro");
+            if (fb) fb.textContent = `${planName} plan selected`;
+        };
+
+        window.createNewSession = function (title = "New Chat") {
+            const id = "sess_" + Date.now() + "_" + Math.random().toString(36).substring(2, 6);
+            const s = { id, title, messages: [] };
+            sessions.unshift(s);
+            activeSessionId = id;
+            persistSessions();
+            renderCurrentSession();
+            renderSidebarSessions();
+        };
+
+        function persistSessions() {
+            localStorage.setItem(SESSIONS_KEY, JSON.stringify(sessions));
+            localStorage.setItem(ACTIVE_SESSION_KEY, activeSessionId);
+        }
+
+        function getActiveSession() {
+            return sessions.find(s => s.id === activeSessionId) || sessions[0];
+        }
+
+        function syncCurrentDomToSession(firstUserText = "") {
+            const sess = getActiveSession();
+            if (!sess) return;
+            const msgs = [];
+            document.querySelectorAll("#chatBody .message").forEach(msg => {
+                if (msg.dataset.transient === "true") return;
+                const isUser = msg.classList.contains("user");
+                const te = msg.querySelector(".text");
+                if (te) {
+                    msgs.push({
+                        sender: isUser ? "user" : "ai",
+                        html: isUser ? te.innerHTML : `<img src="./logo.png" alt="AI" class="avatar-img">${te.outerHTML}`,
+                        plain: te.innerText.trim()
+                    });
+                }
+            });
+            sess.messages = msgs;
+            if (firstUserText && (sess.title === "New Chat" || sess.title === "NovaAI Workspace")) {
+                sess.title = firstUserText.slice(0, 34);
+                const t = document.getElementById("activeChatTitle");
+                if (t) t.textContent = sess.title;
+            }
+            persistSessions();
+            renderSidebarSessions();
+        }
+
+        function renderCurrentSession() {
+            const cb = document.getElementById("chatBody");
+            const te = document.getElementById("activeChatTitle");
+            const sess = getActiveSession();
+            if (!sess || !cb) return;
+            activeSessionId = sess.id;
+            if (te) te.textContent = sess.title || "NovaAI Workspace";
+            cb.innerHTML = "";
+            if (!sess.messages || sess.messages.length === 0) {
+                renderWorkspaceWelcome();
+            } else {
+                sess.messages.forEach(m => {
+                    const d = document.createElement("div");
+                    d.className = `message ${m.sender}`;
+                    d.innerHTML = m.sender === "ai" ? m.html : `<div class="text">${m.html}</div>`;
+                    cb.appendChild(d);
+                });
+            }
+            cb.scrollTop = cb.scrollHeight;
+            persistSessions();
+        }
+
+        window.deleteSessionById = function (sid, ev) {
+            if (ev) ev.stopPropagation();
+            sessions = sessions.filter(s => s.id !== sid);
+            if (sessions.length === 0) {
+                createNewSession("New Chat");
+                return;
+            }
+            if (activeSessionId === sid) activeSessionId = sessions[0].id;
+            persistSessions();
+            renderCurrentSession();
+            renderSidebarSessions();
+        };
+
+        window.renderSidebarSessions = function () {
+            const sh = document.getElementById("sidebarHistory");
+            const si = document.getElementById("chatSearchInput");
+            if (!sh) return;
+            const q = (si ? si.value : "").trim().toLowerCase();
+            sh.innerHTML = "";
+            const filtered = q ? sessions.filter(s => (s.title || "").toLowerCase().includes(q)) : sessions;
+            filtered.forEach(sess => {
+                const row = document.createElement("div");
+                row.className = "history-item" + (sess.id === activeSessionId ? " active" : "");
+
+                const ls = document.createElement("span");
+                ls.title = sess.title;
+                ls.textContent = sess.title;
+                ls.style.overflow = "hidden";
+                ls.style.textOverflow = "ellipsis";
+                ls.style.flex = "1";
+                ls.onclick = () => {
+                    activeSessionId = sess.id;
+                    renderCurrentSession();
+                    renderSidebarSessions();
+                };
+
+                const del = document.createElement("button");
+                del.type = "button";
+                del.title = "Delete chat";
+                del.innerHTML = `<i class="fa-solid fa-trash"></i>`;
+                del.style.background = "transparent";
+                del.style.border = "none";
+                del.style.color = "#ff5c77";
+                del.style.cursor = "pointer";
+                del.style.fontSize = ".78rem";
+                del.onclick = function (ev) {
+                    ev.preventDefault();
+                    ev.stopPropagation();
+                    deleteSessionById(sess.id, ev);
+                };
+
+                row.appendChild(ls);
+                row.appendChild(del);
+                sh.appendChild(row);
+            });
+        };
+
+        window.resetCurrentChat = function () {
+            const sess = getActiveSession();
+            if (!sess) return;
+            sess.title = "New Chat";
+            sess.messages = [];
+            persistSessions();
+            renderCurrentSession();
+            renderSidebarSessions();
+        };
+
+        window.exportActiveChat = function () {
+            const sess = getActiveSession();
+            if (!sess) return;
+            const lines = [`NovaAI Chat Export — ${sess.title}`, "========================================", ""];
+            sess.messages.forEach(m => {
+                const who = m.sender === "user" ? "Mehak" : "NovaAI";
+                lines.push(`${who}: ${m.plain}`, "");
+            });
+            const blob = new Blob([lines.join("\n")], { type: "text/plain;charset=utf-8" });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement("a");
+            a.href = url;
+            a.download = `${(sess.title || "novaai-chat").toLowerCase().replace(/[^a-z0-9]+/g, "-")}.txt`;
+            a.click();
+            URL.revokeObjectURL(url);
+        };
+
+        function initSessions() {
+            updateApiKeyUi();
+            try {
+                const saved = JSON.parse(localStorage.getItem(SESSIONS_KEY) || "null");
+                const sa = localStorage.getItem(ACTIVE_SESSION_KEY);
+                if (Array.isArray(saved) && saved.length > 0) {
+                    sessions = saved;
+                    activeSessionId = saved.some(s => s.id === sa) ? sa : saved[0].id;
+                    renderCurrentSession();
+                    renderSidebarSessions();
+                    return;
+                }
+            } catch (_) {}
+            createNewSession("New Chat");
+        }
+
+        window.toggleVoiceMode = function () {
+            const b = document.getElementById("voiceToggleBtn");
+            const ic = document.getElementById("voiceIcon");
+            isVoiceEnabled = !isVoiceEnabled;
+            if (isVoiceEnabled) {
+                if (b) b.classList.remove("muted");
+                if (ic) ic.className = "fa-solid fa-volume-high";
+                speak("Voice enabled");
+            } else {
+                speechRunToken++;
+                if (b) b.classList.add("muted");
+                if (ic) ic.className = "fa-solid fa-volume-xmark";
+                if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+                setAvatarSpeaking(false);
+            }
+        };
+
+        window.triggerFileUpload = function () {
+            const inp = document.getElementById("fileUploadInput");
+            if (inp) inp.click();
+        };
+
+        window.handleFileSelected = function (e) {
+            const file = e.target.files[0];
+            if (!file) return;
+            const ap = document.getElementById("attachedPreview");
+            const al = document.getElementById("attachedFileLabel");
+            const isText = /\.(txt|md|csv|json|log|js|html|css|xml)$/i.test(file.name) || file.type.startsWith("text/");
+            const rd = new FileReader();
+            rd.onload = () => {
+                pendingAttachment = {
+                    name: file.name,
+                    type: file.type || "application/octet-stream",
+                    sizeKB: (file.size / 1024).toFixed(1),
+                    dataUrl: rd.result,
+                    textContent: ""
+                };
+                if (isText) {
+                    const tr = new FileReader();
+                    tr.onload = () => {
+                        pendingAttachment.textContent = String(tr.result || "").slice(0, 3500);
+                    };
+                    tr.readAsText(file);
+                }
+                if (al) al.textContent = `Attached: ${file.name} (${pendingAttachment.sizeKB} KB)`;
+                if (ap) ap.style.display = "flex";
+            };
+            rd.readAsDataURL(file);
+        };
+
+        window.clearPendingAttachment = function () {
+            const inp = document.getElementById("fileUploadInput");
+            const pr = document.getElementById("attachedPreview");
+            const lb = document.getElementById("attachedFileLabel");
+            pendingAttachment = null;
+            if (inp) inp.value = "";
+            if (pr) pr.style.display = "none";
+            if (lb) lb.textContent = "";
+        };
+
+        function speak(text) {
+            if (!isVoiceEnabled || !("speechSynthesis" in window)) return;
+            const clean = String(text || "")
+                .replace(/https?:\/\/[^\s]+/g, "")
+                .replace(/<[^>]+>/g, " ")
+                .replace(/[*#_`|~-]/g, " ")
+                .replace(/\s+/g, " ")
+                .trim();
+            if (!clean) return;
+            const tok = ++speechRunToken;
+            window.speechSynthesis.cancel();
+            const sents = clean.match(/[^.!?]+[.!?]*|.+$/g) || [clean];
+            const chunks = [];
+            let cur = "";
+            for (const s of sents) {
+                const part = s.trim();
+                if (!part) continue;
+                if ((cur + " " + part).trim().length > 260 && cur) {
+                    chunks.push(cur.trim());
+                    cur = part;
+                } else {
+                    cur = (cur + " " + part).trim();
+                }
+            }
+            if (cur) chunks.push(cur);
+            setAvatarSpeaking(true);
+            let idx = 0;
+            function next() {
+                if (tok !== speechRunToken || !isVoiceEnabled) {
+                    setAvatarSpeaking(false);
+                    return;
+                }
+                if (idx >= chunks.length) {
+                    setAvatarSpeaking(false);
+                    return;
+                }
+                const piece = chunks[idx++];
+                const u = new SpeechSynthesisUtterance(piece);
+                u.rate = 1;
+                u.lang = window.__novaLangCode || "en-US";
+                u.onend = next;
+                u.onerror = next;
+                window.speechSynthesis.speak(u);
+            }
+            next();
+        }
+
+        function formatCleanText(raw) {
+            let t = String(raw || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+            t = t.replace(/\|/g, " &bull; ").replace(/[-]{3,}/g, "");
+            t = t.replace(/^### (.*$)/gim, '<h4 style="color:#00E5FF;margin:10px 0 5px 0;">$1</h4>');
+            t = t.replace(/^## (.*$)/gim, '<h3 style="color:#00E5FF;margin:12px 0 6px 0;">$1</h3>');
+            t = t.replace(/\*\*(.*?)\*\*/g, '<strong style="color:#00ff88;">$1</strong>');
+            t = t.replace(/^\* /gim, "&bull; ").replace(/^- /gim, "&bull; ");
+            t = t.replace(/\n/g, "<br>");
+            return t;
+        }
+
+        function escapeHtml(t) {
+            return String(t || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+        }
+
+        function addMessage(text, sender, isRawHtml = false, save = true, isTransient = false) {
+            const cb = document.getElementById("chatBody");
+            if (!cb) return null;
+            removeWorkspaceWelcome();
+            const d = document.createElement("div");
+            d.className = `message ${sender}`;
+            if (isTransient) d.dataset.transient = "true";
+            const uid = "msg_" + Math.random().toString(36).substring(2, 9);
+            d.setAttribute("id", uid);
+
+            if (sender === "ai") {
+                const fc = isRawHtml ? text : formatCleanText(text);
+                d.innerHTML = `
+                    <img src="./logo.png" alt="AI" class="avatar-img">
+                    <div class="text" style="line-height:1.65;">
+                        ${fc}
+                        <div class="msg-meta">${currentTimeLabel()}</div>
+                        ${!isTransient ? `
+                        <div style="margin-top:8px;display:flex;gap:10px;">
+                            <button type="button" onclick="copyText('${uid}')" style="background:transparent;border:1px solid #00ff88;color:#00ff88;padding:3px 8px;font-size:.72rem;border-radius:6px;cursor:pointer;">Copy</button>
+                            <button type="button" onclick="regenerateLast()" style="background:transparent;border:1px solid #00E5FF;color:#00E5FF;padding:3px 8px;font-size:.72rem;border-radius:6px;cursor:pointer;">Regenerate</button>
+                        </div>` : ""}
+                    </div>
+                `;
+            } else {
+                d.innerHTML = `<div class="text">${escapeHtml(text)}<div class="msg-meta">${currentTimeLabel()}</div></div>`;
+            }
+
+            cb.appendChild(d);
+            cb.scrollTop = cb.scrollHeight;
+            if (save && !isTransient) syncCurrentDomToSession(sender === "user" ? text : "");
+            return d;
+        }
+
+        window.regenerateLast = function () {
+            const ums = document.querySelectorAll("#chatBody .message.user");
+            if (ums.length > 0) {
+                const lq = ums[ums.length - 1].innerText.replace(/\d{1,2}:\d{2}\s*(AM|PM)?/gi, "").trim();
+                if (lq) handleUserQuery(lq);
+            }
+        };
+
+        window.copyText = function (cid) {
+            const el = document.getElementById(cid);
+            if (!el) return;
+            const cl = el.cloneNode(true);
+            cl.querySelectorAll("div").forEach(b => b.remove());
+            navigator.clipboard.writeText(cl.innerText.trim()).then(() => alert("Copied to clipboard!"));
+        };
+
+        window.selectUseCase = function (n) {
+            const cs = document.getElementById("chat");
+            if (cs) cs.scrollIntoView({ behavior: "smooth" });
+            handleUserQuery(`Give me a short, clean 4-bullet point guide for ${n}.`);
+        };
+
+        window.selectPlan = function (planName, cardId) {
+            if (cardId) triggerPriceCardAnim(cardId, planName);
+            const cs = document.getElementById("chat");
+            if (cs) cs.scrollIntoView({ behavior: "smooth" });
+            handleUserQuery(`I selected the ${planName} plan. Please guide me through its features and setup.`);
+        };
+
+        window.startVoiceInput = function () {
+            const mic = document.getElementById("micBtn");
+            const inp = document.getElementById("userInput");
+            const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+            if (!SR) {
+                alert("Browser voice input support nahi kar raha.");
+                return;
+            }
+            try {
+                const r = new SR();
+                r.lang = window.__novaLangCode || "en-US";
+                if (mic) mic.style.color = "#ff0055";
+                r.onresult = (e) => {
+                    const tr = e.results[0][0].transcript;
+                    if (inp) inp.value = tr;
+                    if (mic) mic.style.color = "var(--primary)";
+                    handleUserQuery(tr);
+                };
+                r.onerror = () => {
+                    if (mic) mic.style.color = "var(--primary)";
+                };
+                r.start();
+            } catch (_) {}
+        };
+
+        async function getLiveCryptoContext(msg) {
+            const pairs = {
+                btc: "BTCUSDT", bitcoin: "BTCUSDT", eth: "ETHUSDT", ethereum: "ETHUSDT",
+                sol: "SOLUSDT", solana: "SOLUSDT", near: "NEARUSDT", strk: "STRKUSDT",
+                starknet: "STRKUSDT", sui: "SUIUSDT", bnb: "BNBUSDT", xrp: "XRPUSDT",
+                doge: "DOGEUSDT", ada: "ADAUSDT", avax: "AVAXUSDT", link: "LINKUSDT",
+                pepe: "PEPEUSDT", arb: "ARBUSDT", op: "OPUSDT", ton: "TONUSDT",
+                trx: "TRXUSDT", dot: "DOTUSDT", ltc: "LTCUSDT"
+            };
+            const lower = String(msg || "").toLowerCase().replace(/(usdt|usd)/g, " ");
+            const tfm = lower.match(/\b(1m|5m|15m|30m|1h|2h|4h|6h|12h|1d|1w)\b/i);
+            const tf = tfm ? tfm[0].toLowerCase() : "4h";
+            const found = [];
+            for (const [k, sym] of Object.entries(pairs)) {
+                const rx = new RegExp(`(?:^|[^a-z0-9])${k}(?:$|[^a-z0-9])`, "i");
+                if (rx.test(lower) && !found.includes(sym)) found.push(sym);
+            }
+            if (found.length === 0) return "";
+            const notes = [];
+            for (const sym of found.slice(0, 3)) {
+                try {
+                    const [tr, kr] = await Promise.all([
+                        fetch(`https://api.binance.com/api/v3/ticker/24hr?symbol=${sym}`),
+                        fetch(`https://api.binance.com/api/v3/klines?symbol=${sym}&interval=${tf}&limit=16`)
+                    ]);
+                    if (!tr.ok || !kr.ok) continue;
+                    const t = await tr.json();
+                    const k = await kr.json();
+                    const price = parseFloat(t.lastPrice);
+                    const chg = parseFloat(t.priceChangePercent).toFixed(2);
+                    const lows = k.slice(-12).map(c => parseFloat(c[3]));
+                    const highs = k.slice(-12).map(c => parseFloat(c[2]));
+                    const sup = Math.min(...lows);
+                    const res = Math.max(...highs);
+                    notes.push(`[Live Binance Data for ${sym} (${tf.toUpperCase()})]: Price = $${price}, 24h Change = ${chg}%, 24h Low = $${t.lowPrice}, 24h High = $${t.highPrice}, ${tf.toUpperCase()} Support = $${sup}, ${tf.toUpperCase()} Resistance = $${res}.`);
+                } catch (_) {}
+            }
+            return notes.join("\n");
+        }
+
+        async function generateGeminiImageDirect(apiKey, promptText) {
+            const models = ["gemini-3.5-flash-lite", "gemini-2.5-flash-image"];
+            let lastErr = "Gemini image generate nahi kar saka.";
+            for (const model of models) {
+                const url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(apiKey)}`;
+                const res = await fetch(url, {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({
+                        contents: [{ parts: [{ text: promptText }] }],
+                        generationConfig: { responseModalities: ["TEXT", "IMAGE"] }
+                    })
+                });
+                const raw = await res.text();
+                let data = {};
+                try { data = raw ? JSON.parse(raw) : {}; } catch (_) { lastErr = "Gemini image response parse nahi ho saka."; continue; }
+                if (!res.ok) { lastErr = data?.error?.message || `Gemini Image API error (${res.status})`; continue; }
+                const parts = data?.candidates?.[0]?.content?.parts || [];
+                const img = parts.find(p => p.inlineData && p.inlineData.data);
+                const txt = parts.find(p => p.text)?.text || "";
+                if (img) {
+                    return {
+                        imageDataUrl: `data:${img.inlineData.mimeType || "image/png"};base64,${img.inlineData.data}`,
+                        caption: txt.trim()
+                    };
+                }
+                lastErr = txt.trim() || "Gemini ne image return nahi ki.";
+            }
+            throw new Error(lastErr);
+        }
+
+        async function askGeminiDirect(apiKey, userMessage, history, fileInfo) {
+            const live = await getLiveCryptoContext(userMessage || "");
+            const sys = (window.__novaLangSys || `You are NovaAI, an intelligent, warm, and super-helpful AI assistant created by Mehak Azeem. You remember the user's goal. If the user has told you a goal like Korea, 880+ marks, or Trading, always connect your answer to that goal and give a small next step for that goal.`) +
+                ` Use clean bullet points and bold headings when explaining multi-part answers. When live Binance crypto data is provided, use those exact numbers to give a clear trend, support/resistance, and educational setup (always remind that trading involves risk and is not financial advice).`;
+
+            const contents = [];
+            for (const h of (Array.isArray(history) ? history.slice(-6) : [])) {
+                if (h && h.text) {
+                    contents.push({
+                        role: h.sender === "user" ? "user" : "model",
+                        parts: [{ text: String(h.text) }]
+                    });
+                }
+            }
+
+            const cur = [];
+            let combined = userMessage || "Analyze the attached file.";
+            if (live) combined += `\n\n${live}`;
+            if (fileInfo && fileInfo.textContent) combined += `\n\n[Attached File: ${fileInfo.name}]\n${fileInfo.textContent}`;
+            cur.push({ text: combined });
+
+            if (fileInfo && fileInfo.dataUrl && fileInfo.type && fileInfo.type.startsWith("image/")) {
+                const b64 = String(fileInfo.dataUrl).split(",")[1];
+                if (b64) cur.push({ inlineData: { mimeType: fileInfo.type, data: b64 } });
+            }
+
+            contents.push({ role: "user", parts: cur });
+
+            const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent?key=${encodeURIComponent(apiKey)}`;
+            const res = await fetch(url, {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({
+                    systemInstruction: { parts: [{ text: sys }] },
+                    contents
+                })
+            });
+
+            const raw = await res.text();
+            let data = {};
+            try { data = raw ? JSON.parse(raw) : {}; } catch (_) { throw new Error("Gemini API se invalid response aaya."); }
+            if (!res.ok) throw new Error(data?.error?.message || `Gemini API error (${res.status})`);
+            return data?.candidates?.[0]?.content?.parts?.map(p => p.text || "").join("\n").trim() || "Jawab tayar nahi ho saka, dobara try karein.";
+        }
+
+        window.handleUserQuery = async function (rawQuery) {
+            const cb = document.getElementById("chatBody");
+            const inp = document.getElementById("userInput");
+            const fInp = document.getElementById("fileUploadInput");
+            const ap = document.getElementById("attachedPreview");
+
+            const cq = String(rawQuery || "").trim();
+            if (!cq && !pendingAttachment) return;
+
+            const ql = cq.toLowerCase();
+            const curFile = pendingAttachment;
+            pendingAttachment = null;
+            if (fInp) fInp.value = "";
+            if (ap) ap.style.display = "none";
+
+            addMessage(cq || `Attached: ${curFile.name}`, "user");
+            if (inp) inp.value = "";
+
+            if (ql === "/help") {
+                addMessage("**Available Quick Commands:**\n- `/uuid` — Generate random UUID\n- `/wordcount <text>` — Count words & characters\n- `/encode <text>` / `/decode <base64>` — Base64 tools\n- `/flip` / `/dice` — Coin flip & dice roll\n- `time` / `calculate 25*4` / `open youtube` / `generate image <prompt>`", "ai");
+                return;
+            }
+            if (ql === "/uuid") {
+                const id = crypto.randomUUID ? crypto.randomUUID() : "uuid-" + Date.now();
+                addMessage(`**Generated UUID:** \`${id}\``, "ai");
+                return;
+            }
+            if (ql.startsWith("/wordcount ")) {
+                const txt = cq.slice(11).trim();
+                const w = txt ? txt.split(/\s+/).length : 0;
+                addMessage(`**Words:** ${w} | **Characters:** ${txt.length}`, "ai");
+                return;
+            }
+            if (ql.startsWith("/encode ")) {
+                addMessage(`**Base64 Encoded:** ${btoa(unescape(encodeURIComponent(cq.slice(8))))}`, "ai");
+                return;
+            }
+            if (ql.startsWith("/decode ")) {
+                try {
+                    addMessage(`**Base64 Decoded:** ${decodeURIComponent(escape(atob(cq.slice(8).trim())))}`, "ai");
+                } catch (_) {
+                    addMessage("Invalid Base64 string.", "ai");
+                }
+                return;
+            }
+            if (ql === "/flip") {
+                addMessage(`**Coin Flip Result:** ${Math.random() < 0.5 ? "Heads" : "Tails"}`, "ai");
+                return;
+            }
+            if (ql === "/dice") {
+                addMessage(`**Dice Roll Result:** ${Math.floor(Math.random() * 6) + 1}`, "ai");
+                return;
+            }
+            if (ql === "time") {
+                addMessage(`**Current Time:** ${new Date().toLocaleString()}`, "ai");
+                return;
+            }
+            if (ql.startsWith("calculate ")) {
+                try {
+                    const expr = cleanMathExpr(cq.slice(10));
+                    const ans = Function(`"use strict"; return (${expr})`)();
+                    addMessage(`**Result:** ${ans}`, "ai");
+                } catch (_) {
+                    addMessage("Invalid math expression.", "ai");
+                }
+                return;
+            }
+            if (ql.startsWith("open ")) {
+                const site = ql.replace("open ", "").trim();
+                const url = site.startsWith("http") ? site : `https://www.${site.includes(".") ? site : site + ".com"}`;
+                window.open(url, "_blank");
+                addMessage(`Opening **${url}**...`, "ai");
+                return;
+            }
+
+            const apiKey = getSavedApiKey();
+            if (!apiKey) {
+                addMessage("**API Key Required:** Pehle header mein **API Key** button par click karke apni Gemini API key save karein (ek baar save hogi).", "ai");
+                openApiKeyModal();
+                return;
+            }
+
+            if (ql.startsWith("generate image") || ql.startsWith("/image") || ql.startsWith("create image")) {
+                const pc = cq.replace(/^(\/image|generate image of|generate image|create image of|create image)/i, "").trim() || "futuristic neon AI workspace";
+                setLiveStatus("Generating...");
+                const th = addMessage('Gemini is generating your image <span class="typing-dots"><span></span><span></span><span></span></span>', "ai", true, false, true);
+                try {
+                    const r = await generateGeminiImageDirect(apiKey, pc);
+                    if (th && th.parentNode && cb) cb.removeChild(th);
+                    setLiveStatus("Ready");
+                    const cap = r.caption ? `<div style="margin-top:8px;">${formatCleanText(r.caption)}</div>` : "";
+                    addMessage(`Gemini Image for **"${escapeHtml(pc)}"**:<br><img src="${r.imageDataUrl}" alt="Gemini AI Image" style="width:100%;max-width:520px;border-radius:10px;margin-top:8px;">${cap}`, "ai", true);
+                    speak(`Generated image for ${pc}`);
+                } catch (err) {
+                    if (th && th.parentNode && cb) cb.removeChild(th);
+                    setLiveStatus("Error");
+                    addMessage(`**Image Error:** ${err.message}`, "ai");
+                }
+                return;
+            }
+
+            setLiveStatus("Thinking...");
+            const th2 = addMessage('NovaAI is thinking <span class="typing-dots"><span></span><span></span><span></span></span>', "ai", true, false, true);
+            try {
+                const sess = getActiveSession();
+                const hist = (sess ? sess.messages : []).slice(-6).map(m => ({ sender: m.sender, text: m.plain }));
+                const reply = await askGeminiDirect(apiKey, cq, hist, curFile);
+                if (th2 && th2.parentNode && cb) cb.removeChild(th2);
+                setLiveStatus("Ready");
+                addMessage(reply, "ai");
+                speak(reply);
+            } catch (err) {
+                if (th2 && th2.parentNode && cb) cb.removeChild(th2);
+                setLiveStatus("Error");
+                addMessage(`**Gemini Alert:** ${err.message}`, "ai");
+            }
+        };
+
+        function cleanMathExpr(str) {
+            return String(str || "").replace(/[^0-9+\-*/().\s]/g, "");
+        }
+
+        window.submitChatInput = function () {
+            const ib = document.getElementById("userInput");
+            if (ib) handleUserQuery(ib.value);
+        };
+
+        document.addEventListener("DOMContentLoaded", () => {
+            initSessions();
+            renderLangOptions();
+            setNovaLang(novaLang, false);
+        });
+    </script>
+    <script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+</body>
+
+</html>
